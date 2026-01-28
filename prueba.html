@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aniversario Especial - Confirmación de Asistencia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 50%, #6c5b7b 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 6s infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: 3px solid #ff6b9d;
+        }
+
+        .login-box h1 {
+            color: #c06c84;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        .login-box .subtitle {
+            color: #6c5b7b;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #6c5b7b;
+            margin-bottom: 10px;
+            font-size: 1em;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 3px solid #ff6b9d;
+            border-radius: 15px;
+            background: #fff;
+            color: #333;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            text-align: center;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #c06c84;
+            box-shadow: 0 0 15px rgba(255, 107, 157, 0.3);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 157, 0.4);
+        }
+
+        .error {
+            color: #d63031;
+            text-align: center;
+            margin-top: 15px;
+            display: none;
+            font-weight: bold;
+        }
+
+        .main-content {
+            display: none;
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .welcome-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+            border: 3px solid #ff6b9d;
+        }
+
+        .welcome-card h1 {
+            color: #c06c84;
+            font-size: 3em;
+            margin-bottom: 20px;
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        .guest-name {
+            color: #ff6b9d;
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .event-details {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .event-details h2 {
+            color: #c06c84;
+            margin-bottom: 25px;
+            font-size: 2em;
+            text-align: center;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            color: #555;
+        }
+
+        .detail-item span {
+            margin-right: 15px;
+            font-size: 1.5em;
+        }
+
+        .confirmation-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .confirmation-section h2 {
+            color: #c06c84;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .attendance-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .attendance-btn {
+            padding: 20px 40px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            min-width: 200px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 184, 148, 0.4);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #ff7675 0%, #d63031 100%);
+            color: white;
+        }
+
+        .btn-no:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 118, 117, 0.4);
+        }
+
+        .confirmation-message {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 15px;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .confirmation-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        .confirmation-message.declined {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        .logout-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 3px solid #ff6b9d;
+            border-radius: 25px;
+            color: #c06c84;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            z-index: 1000;
+        }
+
+        .logout-btn:hover {
+            background: #ff6b9d;
+            color: white;
+        }
+
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .admin-content {
+            background: white;
+            max-width: 900px;
+            margin: 50px auto;
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .admin-content h2 {
+            color: #c06c84;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2.5em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+        }
+
+        .stat-card.success {
+            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+        }
+
+        .stat-card.declined {
+            background: linear-gradient(135deg, #ff7675 0%, #d63031 100%);
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .response-list {
+            margin-top: 30px;
+        }
+
+        .response-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .response-item.attending {
+            border-left-color: #00b894;
+        }
+
+        .response-item.not-attending {
+            border-left-color: #ff7675;
+        }
+
+        .response-item h4 {
+            color: #2d3436;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .response-item p {
+            color: #636e72;
+            margin: 5px 0;
+        }
+
+        .close-admin {
+            background: #d63031;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-top: 30px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .close-admin:hover {
+            background: #c0392b;
+        }
+
+        .admin-actions {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #dfe6e9;
+        }
+
+        .clear-data-btn {
+            background: #fdcb6e;
+            color: #2d3436;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            margin: 10px;
+        }
+
+        .clear-data-btn:hover {
+            background: #f39c12;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #6c5b7b;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            .attendance-buttons {
+                flex-direction: column;
+            }
+            .attendance-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <h1>💕 Aniversario Especial 💕</h1>
+            <p class="subtitle">Ingresa tu código de invitación</p>
+            <div class="input-group">
+                <label for="code">🎁 Código de Invitado</label>
+                <input type="text" id="code" placeholder="Ingresa tu código">
+            </div>
+            <button class="btn" onclick="checkCode()">✨ Entrar ✨</button>
+            <p class="error" id="error">❌ Código no válido. Verifica tu invitación.</p>
+        </div>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <button class="logout-btn" onclick="logout()">🚪 Salir</button>
+        
+        <div class="welcome-card">
+            <h1>🎊 ¡Bienvenido/a! 🎊</h1>
+            <p style="font-size: 1.3em; color: #6c5b7b;">Estás invitado/a como:</p>
+            <div class="guest-name" id="guestName"></div>
+            <div style="margin-top: 20px; padding: 20px; background: linear-gradient(135deg, #ffeaa7, #fdcb6e); border-radius: 15px; display: inline-block;">
+                <p style="font-size: 1.5em; color: #2d3436; margin: 0;">
+                    🎟️ <strong>Boletos disponibles:</strong> <span id="ticketInfo" style="font-size: 1.8em; color: #d63031;"></span>
+                </p>
+            </div>
+        </div>
+
+        <div class="event-details">
+            <h2>📋 Detalles del Evento</h2>
+            <div class="detail-item">
+                <span>📅</span>
+                <strong>Fecha:</strong>&nbsp; Sábado 15 de Febrero, 2025
+            </div>
+            <div class="detail-item">
+                <span>⏰</span>
+                <strong>Hora:</strong>&nbsp; 7:00 PM
+            </div>
+            <div class="detail-item">
+                <span>📍</span>
+                <strong>Lugar:</strong>&nbsp; Salón de Eventos "El Jardín Secreto"
+            </div>
+            <div class="detail-item">
+                <span>👔</span>
+                <strong>Código de Vestimenta:</strong>&nbsp; Elegante / Formal
+            </div>
+            <div class="detail-item">
+                <span>🎉</span>
+                <strong>Motivo:</strong>&nbsp; Celebración de 5º Aniversario
+            </div>
+        </div>
+
+        <div class="confirmation-section">
+            <h2>💌 Confirma tu Asistencia</h2>
+            <p style="font-size: 1.2em; color: #555; margin-bottom: 30px;">
+                Por favor, confirma si podrás acompañarnos en esta fecha especial
+            </p>
+            <div class="attendance-buttons">
+                <button class="attendance-btn btn-yes" onclick="confirmAttendance(true)">
+                    ✅ Sí, asistiré
+                </button>
+                <button class="attendance-btn btn-no" onclick="confirmAttendance(false)">
+                    ❌ No podré asistir
+                </button>
+            </div>
+            <div class="confirmation-message" id="confirmationMessage"></div>
+        </div>
+    </div>
+
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-content">
+            <h2>📊 Panel de Confirmaciones</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card success">
+                    <div class="stat-label">Confirmaron Asistencia</div>
+                    <div class="stat-number" id="totalYes">0</div>
+                    <div class="stat-label" id="totalYesTickets">0 boletos</div>
+                </div>
+                <div class="stat-card declined">
+                    <div class="stat-label">No Asistirán</div>
+                    <div class="stat-number" id="totalNo">0</div>
+                    <div class="stat-label" id="totalNoTickets">0 boletos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Respuestas</div>
+                    <div class="stat-number" id="totalResponses">0</div>
+                    <div class="stat-label" id="totalAllTickets">de 0 invitados</div>
+                </div>
+            </div>
+
+            <div class="response-list" id="responseList"></div>
+
+            <div class="admin-actions">
+                <button class="clear-data-btn" onclick="clearAllData()">🗑️ Borrar Todas las Confirmaciones</button>
+            </div>
+
+            <button class="close-admin" onclick="closeAdmin()">Cerrar Panel</button>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
+    <script>
+        // ===== CONFIGURACIÓN - EDITA AQUÍ =====
+        
+        // Mapeo de códigos a nombres y boletos
+        const guestCodes = {
+            'AMOR2024': { name: 'María Fernández', tickets: 2 },
+            'FOREVER': { name: 'Carlos Rodríguez', tickets: 4 },
+            'JUNTOS': { name: 'Ana Martínez', tickets: 1 },
+            'FELICES': { name: 'Roberto Silva', tickets: 3 },
+            'SIEMPRE': { name: 'Laura García', tickets: 2 },
+            'CORAZON': { name: 'Diego López', tickets: 5 },
+            'MOMENTOS': { name: 'Sofía Hernández', tickets: 2 },
+            'RECUERDOS': { name: 'Javier Torres', tickets: 1 },
+            'ESPECIAL': { name: 'Patricia Ramírez', tickets: 6 },
+            'CELEBRA': { name: 'Miguel Sánchez', tickets: 3 },
+            // Agrega más códigos aquí siguiendo el mismo formato:
+            // 'TU_CODIGO': { name: 'Nombre Apellido', tickets: 2 },
+        };
+
+        const ADMIN_CODE = 'ADMIN2024'; // Código secreto de administrador
+
+        // CONFIGURACIÓN DE FIREBASE - REEMPLAZA CON TUS DATOS
+        
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyA9WBu1yoFDqP0ZqfEh8OMABbxGuMu5l4I",
+  authDomain: "aniversario-4b709.firebaseapp.com",
+  projectId: "aniversario-4b709",
+  storageBucket: "aniversario-4b709.firebasestorage.app",
+  messagingSenderId: "107483658965",
+  appId: "1:107483658965:web:de586f7137da7fdfff405c",
+  measurementId: "G-75JCCYDHNT"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+
+        // ===== FIN DE CONFIGURACIÓN =====
+
+        // Inicializar Firebase
+        let database;
+        try {
+            firebase.initializeApp(firebaseConfig);
+            database = firebase.database();
+        } catch (error) {
+            console.error("Error al inicializar Firebase:", error);
+        }
+
+        let currentGuest = '';
+        let currentTickets = 0;
+        let confirmations = {};
+
+        // Crear corazones flotantes
+        const heartsContainer = document.getElementById('hearts');
+        for (let i = 0; i < 20; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💕';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 6 + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heartsContainer.appendChild(heart);
+        }
+
+        // Cargar confirmaciones desde Firebase
+        async function loadConfirmations() {
+            if (!database) return;
+            try {
+                const snapshot = await database.ref('confirmations').once('value');
+                confirmations = snapshot.val() || {};
+            } catch (error) {
+                console.error("Error al cargar confirmaciones:", error);
+            }
+        }
+
+        // Guardar confirmación en Firebase
+        async function saveConfirmation(guestName, data) {
+            if (!database) return;
+            try {
+                await database.ref('confirmations/' + guestName.replace(/\./g, '_')).set(data);
+            } catch (error) {
+                console.error("Error al guardar confirmación:", error);
+            }
+        }
+
+        function checkCode() {
+            const input = document.getElementById('code').value.toUpperCase().trim();
+            const error = document.getElementById('error');
+            
+            // Verificar si es código de administrador
+            if (input === ADMIN_CODE) {
+                document.getElementById('loginContainer').style.display = 'none';
+                showAdminDirect();
+                error.style.display = 'none';
+                return;
+            }
+            
+            // Verificar código de invitado
+            if (guestCodes[input]) {
+                currentGuest = guestCodes[input].name;
+                currentTickets = guestCodes[input].tickets;
+                document.getElementById('guestName').textContent = currentGuest;
+                document.getElementById('ticketInfo').textContent = currentTickets;
+                document.getElementById('loginContainer').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                error.style.display = 'none';
+                createConfetti();
+            } else {
+                error.style.display = 'block';
+                document.getElementById('code').value = '';
+            }
+        }
+
+        async function confirmAttendance(willAttend) {
+            const message = document.getElementById('confirmationMessage');
+            const buttons = document.querySelectorAll('.attendance-btn');
+            
+            buttons.forEach(btn => btn.disabled = true);
+            
+            const confirmationData = {
+                attending: willAttend,
+                tickets: currentTickets,
+                timestamp: new Date().toLocaleString('es-MX')
+            };
+            
+            // Guardar en Firebase
+            await saveConfirmation(currentGuest, confirmationData);
+            
+            if (willAttend) {
+                message.className = 'confirmation-message success';
+                message.innerHTML = `🎉 ¡Excelente! ${currentGuest}, tu asistencia ha sido confirmada.<br>¡Te esperamos con mucho cariño!`;
+                createConfetti();
+            } else {
+                message.className = 'confirmation-message declined';
+                message.innerHTML = `😢 Lamentamos que no puedas asistir, ${currentGuest}.<br>¡Te extrañaremos!`;
+            }
+            
+            message.style.display = 'block';
+        }
+
+        async function showAdminDirect() {
+            await loadConfirmations();
+            updateAdminPanel();
+            document.getElementById('adminPanel').style.display = 'block';
+        }
+
+        function updateAdminPanel() {
+            const responseList = document.getElementById('responseList');
+            
+            // Calcular estadísticas
+            const responses = Object.entries(confirmations);
+            const attending = responses.filter(([_, data]) => data.attending);
+            const notAttending = responses.filter(([_, data]) => !data.attending);
+            
+            const totalYesTickets = attending.reduce((sum, [_, data]) => sum + data.tickets, 0);
+            const totalNoTickets = notAttending.reduce((sum, [_, data]) => sum + data.tickets, 0);
+            const totalGuests = Object.keys(guestCodes).length;
+            
+            // Actualizar estadísticas
+            document.getElementById('totalYes').textContent = attending.length;
+            document.getElementById('totalYesTickets').textContent = `${totalYesTickets} boletos`;
+            document.getElementById('totalNo').textContent = notAttending.length;
+            document.getElementById('totalNoTickets').textContent = `${totalNoTickets} boletos`;
+            document.getElementById('totalResponses').textContent = responses.length;
+            document.getElementById('totalAllTickets').textContent = `de ${totalGuests} invitados`;
+            
+            // Generar lista de respuestas
+            responseList.innerHTML = '';
+            
+            if (responses.length === 0) {
+                responseList.innerHTML = '<p style="text-align: center; color: #636e72; font-size: 1.2em;">Aún no hay confirmaciones registradas.</p>';
+            } else {
+                responses.forEach(([name, data]) => {
+                    const item = document.createElement('div');
+                    item.className = `response-item ${data.attending ? 'attending' : 'not-attending'}`;
+                    item.innerHTML = `
+                        <h4>${data.attending ? '✅' : '❌'} ${name.replace(/_/g, '.')}</h4>
+                        <p><strong>Estado:</strong> ${data.attending ? 'Asistirá' : 'No asistirá'}</p>
+                        <p><strong>Boletos asignados:</strong> ${data.tickets}</p>
+                        <p><strong>Confirmado el:</strong> ${data.timestamp}</p>
+                    `;
+                    responseList.appendChild(item);
+                });
+            }
+        }
+
+        function closeAdmin() {
+            document.getElementById('adminPanel').style.display = 'none';
+            if (document.getElementById('mainContent').style.display !== 'block') {
+                document.getElementById('loginContainer').style.display = 'flex';
+                document.getElementById('code').value = '';
+            }
+        }
+
+        async function clearAllData() {
+            if (confirm('⚠️ ¿Estás seguro de que quieres borrar TODAS las confirmaciones?\n\nEsta acción no se puede deshacer.')) {
+                try {
+                    if (database) {
+                        await database.ref('confirmations').remove();
+                        confirmations = {};
+                        await loadConfirmations();
+                        updateAdminPanel();
+                        alert('✅ Todas las confirmaciones han sido borradas.');
+                    }
+                } catch (error) {
+                    alert('❌ Error al borrar las confirmaciones.');
+                    console.error(error);
+                }
+            }
+        }
+
+        function logout() {
+            document.getElementById('loginContainer').style.display = 'flex';
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('code').value = '';
+            document.getElementById('confirmationMessage').style.display = 'none';
+            document.querySelectorAll('.attendance-btn').forEach(btn => btn.disabled = false);
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.pointerEvents = 'none';
+                    const colors = ['#ff6b9d', '#c06c84', '#6c5b7b', '#ffd93d', '#ff6b6b'];
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.animation = 'confetti-fall 3s linear';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        document.getElementById('code').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkCode();
+            }
+        });
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes confetti-fall {
+                to {
+                    transform: translateY(100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
